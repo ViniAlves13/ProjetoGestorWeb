@@ -1,0 +1,124 @@
+/* ============================================================
+   HOME / DASHBOARD — cards de missão, info grid, diárias
+   ============================================================ */
+
+/* ── Cards superiores ────────────────────────────────────────── */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.home-card {
+  border-radius: 4px !important;
+  background: white !important;
+  height: 120px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06) !important;
+  border: 1px solid #f0f0f0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.home-card-header {
+  padding: 12px 16px !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 50% !important; /* Metade do card */
+}
+
+.home-card-body {
+  padding: 12px 16px !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  text-align: left !important;
+  height: 50% !important;
+}
+
+.home-card.missao .home-card-header {
+  background: #f05050 !important; /* Vermelho claro suave */
+}
+
+.home-card.tempo-servico .home-card-header {
+  background: #27c24c !important; /* Verde vibrante da referêcia */
+}
+
+.home-card.extraordinario .home-card-header {
+  background: #23b7e5 !important; /* Azul ciano da referêcia */
+}
+
+.home-card h3 {
+  font-size: 1.05rem !important;
+  font-weight: 400 !important; /* Fonte mais fina, tirada a caixa alta forçada */
+  margin: 0 !important;
+  color: rgba(0, 0, 0, 0.45) !important; /* Texto escuro/transparente da Imagem 2 */
+}
+
+/* ── Grid de informações ─────────────────────────────────────── */
+.home-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.home-info-panel {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  padding: 16px;
+  box-shadow: none;
+}
+
+.home-info-panel h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 16px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.home-info-field {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.home-info-field:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.home-info-label {
+  display: block;
+  font-size: 0.65rem;
+  color: #777;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: right;
+  margin-bottom: 4px;
+}
+
+.home-info-value {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--pmpa-light-blue, #0ea5e9);
+  font-weight: 600;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+/* ── Diárias ─────────────────────────────────────────────────── */
+.diarias-success {
+  color: var(--pmpa-medium-blue, #1976d2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left !important;
+}

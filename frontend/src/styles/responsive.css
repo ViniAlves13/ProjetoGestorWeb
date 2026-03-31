@@ -1,0 +1,34 @@
+/* ============================================================
+   RESPONSIVE — breakpoints para telas menores que 900 px
+   ============================================================ */
+
+@media (max-width: 900px) {
+  /* Dashboard */
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Layout */
+  .sidebar {
+    display: none;
+  }
+
+  /* Ficha */
+  .ficha-personal-content {
+    flex-direction: column;
+  }
+
+  .ficha-info-columns {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* Modal */
+  .edit-section-grid {
+    grid-template-columns: 1fr;
+  }
+}

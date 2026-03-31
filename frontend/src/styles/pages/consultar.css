@@ -1,0 +1,101 @@
+/* ============================================================
+   CONSULTAR PESSOAS — barra de busca, cards de militar
+   ============================================================ */
+
+/* ── Barra de pesquisa ───────────────────────────────────────── */
+.search-bar {
+  background: transparent;
+  border-radius: 0;
+  padding: 0 0 10px;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.search-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.search-col label {
+  font-size: 0.75rem;
+  color: #555;
+  font-weight: 500;
+}
+
+/* ── Card do militar ─────────────────────────────────────────── */
+.militar-card {
+  background: white;
+  border: 1px solid #333; /* Borda preta e contínua do card conforme referência */
+  border-radius: 4px; /* Cantos sutilmente arredondados */
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Centralizar verticalmente o botão Visualizar */
+  box-shadow: none;
+  transition: background 0.15s;
+}
+
+.militar-card:hover {
+  background: #f9f9f9;
+}
+
+.militar-info p {
+  font-size: 0.75rem;
+  color: var(--pmpa-text-dark);
+  margin-bottom: 1px;
+  line-height: 1.45;
+}
+
+.militar-info p span.field-label {
+  font-weight: 700;
+  color: #333; /* Rótulo mais escuro e marcado */
+}
+
+.militar-info p span.field-value {
+  color: #555; /* Valor em cinza invés de azul */
+  font-weight: 400; /* Peso de texto normal invés de negrito */
+}
+
+.militar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+/* ── Botões de ação ──────────────────────────────────────────── */
+.btn-visualizar {
+  background: #007bff !important; /* Azul padrao do botao do print */
+  border: none !important;
+  color: white !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+  padding: 6px 14px !important;
+  border-radius: 4px !important;
+  min-width: 90px;
+}
+
+.btn-visualizar:hover {
+  background: #0d47a1 !important;
+}
+
+.btn-editar {
+  background: var(--pmpa-amber) !important;
+  border: none !important;
+  color: var(--pmpa-text-dark) !important;
+  font-size: 0.72rem !important;
+  white-space: nowrap;
+  padding: 4px 12px !important;
+  border-radius: 3px !important;
+  min-width: 90px;
+}
+
+.btn-editar:hover {
+  background: var(--pmpa-amber-dark) !important;
+}

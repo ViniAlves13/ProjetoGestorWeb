@@ -1,0 +1,35 @@
+/* ============================================================
+   PRIMEREACT OVERRIDES — ajustes globais de componentes
+   PrimeReact para corresponder ao visual do sistema PMPA
+   ============================================================ */
+
+/* ── Botões ──────────────────────────────────────────────────── */
+.p-button.p-button-sm {
+  font-size: 0.72rem !important;
+}
+
+/* ── Inputs e dropdowns ──────────────────────────────────────── */
+.p-dropdown {
+  border-radius: 3px !important;
+}
+
+.p-inputtext {
+  border-radius: 3px !important;
+}
+
+/* ── Accordion ───────────────────────────────────────────────── */
+.p-accordion .p-accordion-header .p-accordion-header-link {
+  padding: 8px 12px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+}
+
+.p-accordion .p-accordion-content {
+  padding: 0 !important;
+}
+
+/* ìcone de toggle dos accordions coloridos */
+.accordion-blue .p-accordion-header-link .p-accordion-toggle-icon,
+.accordion-red  .p-accordion-header-link .p-accordion-toggle-icon {
+  color: white !important;
+}

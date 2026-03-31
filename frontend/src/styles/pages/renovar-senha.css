@@ -1,0 +1,20 @@
+/* ============================================================
+   RENOVAR SENHA — card centralizado de alteração de senha
+   ============================================================ */
+
+.renovar-senha-card {
+  background: white;
+  border-radius: 6px;
+  padding: 28px;
+  max-width: 480px;
+  margin: 36px auto;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.renovar-senha-card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  color: var(--pmpa-dark-blue);
+}

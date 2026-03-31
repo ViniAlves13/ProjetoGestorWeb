@@ -1,0 +1,172 @@
+/* ============================================================
+   LOGIN — card centralizado, fundos semi-transparentes
+   ============================================================ */
+
+.login-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.9);
+  z-index: 0;
+}
+
+.login-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45); /* Escurecido um pouco para destacar a tela branca */
+  z-index: 1;
+}
+
+.login-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 1rem;
+}
+
+.login-card {
+  position: relative;
+  z-index: 10;
+  background-color: rgba(255, 255, 255, 0.85); /* Fundo semi-transparente como na img 2 */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border-radius: 6px; 
+  padding: 30px 24px;
+  width: 100%;
+  max-width: 380px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.login-logo-container {
+  background-color: white; /* Caixa branca atrás do logo como na img 2 */
+  padding: 10px;
+  margin-bottom: 24px;
+}
+
+.login-logo {
+  width: 70px;
+  height: auto;
+  display: block;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-input-group {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Forçamos o wrapper do password a ser 100% bloco */
+.login-input-group .p-password {
+  width: 100% !important;
+  display: block;
+}
+
+/* Aplicamos os tamanhos exatos tanto no InputText direto quanto no InputText dentro do Password */
+.login-input-group > .p-inputtext,
+.login-input-group .p-password .p-inputtext {
+  width: 100% !important;
+  padding: 12px 14px !important;
+  background-color: transparent !important;
+  border: 1px solid rgba(0, 0, 0, 0.25) !important;
+  border-radius: 4px !important;
+  color: var(--pmpa-text-dark) !important;
+  font-size: 0.9rem !important;
+  box-sizing: border-box !important;
+  display: block;
+}
+
+.login-input-group .p-inputtext::placeholder {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.login-input-group .p-inputtext:focus {
+  border-color: var(--pmpa-medium-blue) !important;
+  box-shadow: none !important;
+}
+
+.login-btn {
+  width: 100% !important;
+  background-color: #1a237e !important; /* var(--pmpa-blue) */
+  border: none !important;
+  color: white !important;
+  padding: 12px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  border-radius: 4px !important;
+  margin-top: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box !important;
+}
+
+.login-btn:hover {
+  background-color: #0d1b4b !important;
+}
+
+.login-forgot-pass {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.login-forgot-pass a {
+  color: #424242;
+  text-decoration: none;
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.login-forgot-pass a:hover {
+  color: var(--pmpa-medium-blue);
+}
+
+.login-footer {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-gestor {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #1a237e;
+  line-height: 1;
+}
+
+.login-pmpa {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #333;
+  margin-top: 6px;
+  margin-right: -6px; /* Para compensar o letter-spacing no alinhamento central */
+}
+
+.login-version {
+  font-size: 0.72rem;
+  color: #616161;
+  margin-top: 14px;
+}
