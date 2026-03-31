@@ -33,14 +33,13 @@ const Home = () => {
           </div>
           <div className="home-card-body">
             {/* Gráfico à esquerda do corpo branco */}
-            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px' }}>
-              {[1,2,3,4,5].map(i => (
-                <div key={i} style={{
-                  width: i === 1 ? 6 : i <= 3 ? 10 : 8,
-                  height: 16 + i * 4,
-                  background: 'var(--pmpa-dark-blue, #001f3f)',
-                  borderRadius: '1px'
-                }}/>
+            <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', height: '35px' }}>
+              {[1, 2, 3, 4, 5].map((i) => (
+                <div
+                  key={i}
+                  className="loading-bar"
+                  style={{ animationDelay: `${i * 0.15}s` }}
+                />
               ))}
             </div>
           </div>

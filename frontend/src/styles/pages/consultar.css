@@ -25,6 +25,37 @@
   font-weight: 500;
 }
 
+/* ── Altura dos inputs dentro da barra de pesquisa ──────────────── */
+.search-bar .p-inputtext,
+.search-bar .p-dropdown {
+  height: 36px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-left: 0.75rem !important;
+  line-height: 36px !important;
+  font-size: 0.82rem !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.search-bar .p-dropdown .p-dropdown-label {
+  line-height: 36px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.search-bar .p-dropdown .p-dropdown-trigger {
+  width: 2.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.search-bar .p-button {
+  height: 36px !important;
+}
+
 /* ── Card do militar ─────────────────────────────────────────── */
 .militar-card {
   background: white;
@@ -63,39 +94,41 @@
 .militar-actions {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  align-items: flex-end;
+  gap: 5px;
+  align-items: stretch;
+  width: 115px;
   flex-shrink: 0;
 }
 
 /* ── Botões de ação ──────────────────────────────────────────── */
 .btn-visualizar {
-  background: #007bff !important; /* Azul padrao do botao do print */
+  background: #ffc107 !important; /* Amarelo */
   border: none !important;
-  color: white !important;
+  color: #333 !important; /* Texto escuro para contrastar o fundo amarelo */
   font-size: 0.8rem !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   white-space: nowrap;
-  padding: 6px 14px !important;
+  padding: 8px 14px !important;
   border-radius: 4px !important;
-  min-width: 90px;
+  width: 100% !important;
 }
 
 .btn-visualizar:hover {
-  background: #0d47a1 !important;
+  background: #e0a800 !important;
 }
 
 .btn-editar {
-  background: var(--pmpa-amber) !important;
+  background: #1a237e !important; /* Azul escuro igual ficha */
   border: none !important;
-  color: var(--pmpa-text-dark) !important;
-  font-size: 0.72rem !important;
+  color: white !important;
+  font-size: 0.8rem !important; /* Mesmo tamanho de fonte */
+  font-weight: 600 !important; /* Mesmo peso */
   white-space: nowrap;
-  padding: 4px 12px !important;
-  border-radius: 3px !important;
-  min-width: 90px;
+  padding: 8px 14px !important; /* Mesmo padding */
+  border-radius: 4px !important; /* Mesmo borda */
+  width: 100% !important;
 }
 
 .btn-editar:hover {
-  background: var(--pmpa-amber-dark) !important;
+  background: #0d1b4b !important;
 }

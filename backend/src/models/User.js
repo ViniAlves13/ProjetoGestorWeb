@@ -21,6 +21,7 @@ const UserSchema = new mongoose.Schema({
   nome: { type: String, required: true },
   posto: { type: String },
   rg: { type: String },
+  rgMilitar: { type: String },
   graduacao: { type: String },
   unidadeLotacao: { type: String },
   unidadeAtividade: { type: String },

@@ -33,3 +33,170 @@
 .accordion-red  .p-accordion-header-link .p-accordion-toggle-icon {
   color: white !important;
 }
+
+/* ── Calendar compacto ────────────────────────────────────────── */
+.calendar-compact.p-datepicker {
+  font-size: 0.78rem !important;
+  min-width: 240px !important;
+  padding: 6px !important;
+}
+
+.calendar-compact .p-datepicker-header {
+  padding: 6px 4px !important;
+}
+
+.calendar-compact .p-datepicker-title {
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  gap: 2px !important;
+}
+
+.calendar-compact .p-datepicker-month::after {
+  content: ' -';
+  font-weight: 400;
+  color: #888;
+  margin-right: 2px;
+}
+
+.calendar-compact .p-datepicker-prev,
+.calendar-compact .p-datepicker-next {
+  width: 1.6rem !important;
+  height: 1.6rem !important;
+}
+
+.calendar-compact table td {
+  padding: 2px !important;
+}
+
+.calendar-compact table td > span {
+  width: 1.8rem !important;
+  height: 1.8rem !important;
+  font-size: 0.76rem !important;
+  border-radius: 4px !important;
+}
+
+.calendar-compact table th > span {
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  color: #555 !important;
+}
+
+.calendar-compact .p-datepicker-buttonbar {
+  padding: 4px 0 2px 0 !important;
+  border-top: 1px solid #eee !important;
+}
+
+.calendar-compact .p-datepicker-buttonbar .p-button {
+  font-size: 0.74rem !important;
+  padding: 4px 10px !important;
+}
+
+.calendar-compact .p-datepicker-today > span {
+  background: #1a237e !important;
+  color: white !important;
+}
+
+.calendar-compact .p-highlight {
+  background: #1565c0 !important;
+  color: white !important;
+}
+
+
+/* ── ConfirmDialog (Confirmar Exclusão) ──────────────────────── */
+.p-confirm-dialog {
+  border-radius: 12px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25) !important;
+  min-width: 380px !important;
+  max-width: 440px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+
+.p-confirm-dialog .p-dialog-header {
+  background: #1a237e !important;
+  color: white !important;
+  padding: 18px 24px !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.p-confirm-dialog .p-dialog-header .p-dialog-title {
+  color: white !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+}
+
+.p-confirm-dialog .p-dialog-header .p-dialog-header-icon {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.p-confirm-dialog .p-dialog-header .p-dialog-header-icon:hover {
+  color: white !important;
+  background: rgba(255,255,255,0.15) !important;
+}
+
+.p-confirm-dialog .p-dialog-content {
+  padding: 28px 24px 20px 24px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 16px !important;
+  background: white !important;
+}
+
+.p-confirm-dialog .p-confirm-dialog-icon {
+  font-size: 2rem !important;
+  color: #e53935 !important;
+  margin-top: 2px !important;
+  flex-shrink: 0 !important;
+}
+
+.p-confirm-dialog .p-confirm-dialog-message {
+  font-size: 0.92rem !important;
+  color: #444 !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+.p-confirm-dialog .p-dialog-footer {
+  padding: 14px 24px 20px 24px !important;
+  background: white !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  border-top: 1px solid #f0f0f0 !important;
+}
+
+.p-confirm-dialog .p-dialog-footer .p-button {
+  padding: 8px 20px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  border-radius: 6px !important;
+  transition: all 0.2s !important;
+}
+
+.p-confirm-dialog .p-dialog-footer .p-button.p-button-text {
+  background: transparent !important;
+  color: #555 !important;
+  border: 1px solid #ddd !important;
+}
+
+.p-confirm-dialog .p-dialog-footer .p-button.p-button-text:hover {
+  background: #f5f5f5 !important;
+  border-color: #bbb !important;
+}
+
+.p-confirm-dialog .p-dialog-footer .p-button.p-button-danger {
+  background: #e53935 !important;
+  border-color: #e53935 !important;
+  color: white !important;
+}
+
+.p-confirm-dialog .p-dialog-footer .p-button.p-button-danger:hover {
+  background: #c62828 !important;
+  border-color: #c62828 !important;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.35) !important;
+  transform: translateY(-1px) !important;
+}

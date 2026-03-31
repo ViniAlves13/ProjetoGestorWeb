@@ -1,7 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Accordion, AccordionTab } from 'primereact/accordion';
 import { Button } from 'primereact/button';
+import { Calendar } from 'primereact/calendar';
+import { addLocale } from 'primereact/api';
 import { Dialog } from 'primereact/dialog';
 import { InputText } from 'primereact/inputtext';
 import { InputTextarea } from 'primereact/inputtextarea';
@@ -11,6 +13,17 @@ import Layout from '../components/Layout/Layout';
 import { useAuth } from '../context/AuthContext';
 import { canEdit, canDelete, canCreate } from '../utils/permissions';
 import api from '../services/api';
+
+addLocale('pt', {
+  firstDayOfWeek: 0,
+  dayNames: ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'],
+  dayNamesShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+  dayNamesMin: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+  monthNames: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+  monthNamesShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+  today: 'Hoje',
+  clear: 'Limpar',
+});
 
 const subSections = [
   'I - DADOS FUNCIONAIS',
@@ -38,13 +51,21 @@ const FichaMilitar = () => {
   const { id } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const toast = useRef(null);
+
+  const isEditingRoute = new URLSearchParams(location.search).get('edit') === 'true';
+  const hasEditMode = canEdit(user) && isEditingRoute;
+  const hasCreateMode = canCreate(user) && isEditingRoute;
+  const hasDeleteMode = canDelete(user) && isEditingRoute;
 
   const [militar, setMilitar] = useState(null);
   const [outrasInfos, setOutrasInfos] = useState([]);
   const [loadingMilitar, setLoadingMilitar] = useState(true);
   const [printAll, setPrintAll] = useState(false);
   const [funcionalOpen, setFuncionalOpen] = useState(false);
+  const [searchTermOutras, setSearchTermOutras] = useState('');
+  const [tempSearchOutras, setTempSearchOutras] = useState('');
 
   // Modal Editar Militar
   const [showEditModal, setShowEditModal] = useState(false);
@@ -81,6 +102,41 @@ const FichaMilitar = () => {
     } catch (err) {
       console.error('Erro ao buscar outras informações');
     }
+  };
+
+  const parseDate = (str) => {
+    if (!str) return new Date(0);
+    const parts = str.split('/');
+    if (parts.length === 3) {
+      const [d, m, y] = parts;
+      return new Date(`${y}-${m.padStart(2,'0')}-${d.padStart(2,'0')}`);
+    }
+    return new Date(0);
+  };
+
+  const filteredOutrasInfos = outrasInfos
+    .filter(info => {
+      if (!searchTermOutras) return true;
+      const term = searchTermOutras.toLowerCase();
+      const dataMatch = info.data && info.data.toLowerCase().includes(term);
+      const pubMatch = info.publicacao && info.publicacao.toLowerCase().includes(term);
+      return dataMatch || pubMatch;
+    })
+    .sort((a, b) => parseDate(b.data) - parseDate(a.data));
+
+  const handleSearchOutras = () => {
+    setSearchTermOutras(tempSearchOutras);
+  };
+
+  const handleDataChange = (e) => {
+    let raw = e.target.value.replace(/\D/g, '').slice(0, 8); // only digits, max 8
+    let formatted = raw;
+    if (raw.length > 4) {
+      formatted = raw.slice(0, 2) + '/' + raw.slice(2, 4) + '/' + raw.slice(4);
+    } else if (raw.length > 2) {
+      formatted = raw.slice(0, 2) + '/' + raw.slice(2);
+    }
+    setOutrasModalData(prev => ({ ...prev, data: formatted }));
   };
 
   // === Editar Militar ===
@@ -133,12 +189,13 @@ const FichaMilitar = () => {
 
   const handleDeleteOutras = (infoId) => {
     confirmDialog({
-      message: 'Tem certeza que deseja excluir esta informação?',
+      message: 'Esta ação não poderá ser desfeita. Deseja prosseguir com a exclusão desta informação?',
       header: 'Confirmar Exclusão',
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Excluir',
+      icon: 'pi pi-trash',
+      acceptLabel: 'Sim, excluir',
       rejectLabel: 'Cancelar',
       acceptClassName: 'p-button-danger',
+      rejectClassName: 'p-button-text',
       accept: async () => {
         try {
           await api.delete(`/outras-informacoes/${infoId}`);
@@ -217,6 +274,10 @@ const FichaMilitar = () => {
               <div className="ficha-info-row">
                 <span className="fi-label">CPF: </span>
                 <span className="fi-value">{formatCPF(militar.cpf)}</span>
+              </div>
+              <div className="ficha-info-row">
+                <span className="fi-label">RG Militar: </span>
+                <span className="fi-value">{militar.rgMilitar || '—'}</span>
               </div>
               <div className="ficha-info-row">
                 <span className="fi-label">RG/CIVIL: </span>
@@ -319,7 +380,7 @@ const FichaMilitar = () => {
         </div>
 
         {/* Edit button */}
-        {canEdit(user) && (
+        {hasEditMode && (
           <div style={{ textAlign: 'right', marginTop: 10 }}>
             <Button
               icon="pi pi-pencil"
@@ -358,7 +419,7 @@ const FichaMilitar = () => {
 
       {/* II - INFORMAÇÕES FUNCIONAIS */}
       <div style={{ marginBottom: 2 }}>
-        <div 
+        <div
           className="funcional-header"
           onClick={() => setFuncionalOpen(!funcionalOpen)}
         >
@@ -380,7 +441,7 @@ const FichaMilitar = () => {
                 header={
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                     <span>XX - OUTRAS INFORMAÇÕES</span>
-                    {canCreate(user) && (
+                    {hasCreateMode && (
                       <Button
                         icon="pi pi-plus"
                         label="Adicionar"
@@ -392,18 +453,59 @@ const FichaMilitar = () => {
                 }
               >
                 <div style={{ background: 'white' }}>
-                  {outrasInfos.length === 0 ? (
+                  {outrasInfos.length > 0 && (
+                    <div style={{ padding: '10px 18px', borderBottom: '1px solid #e0e0e0', background: '#f8f9fa', display: 'flex', justifyContent: 'flex-start' }}>
+                      <div className="p-inputgroup" style={{ width: '280px', maxWidth: '100%' }}>
+                        <InputText
+                          placeholder="Pesquisar..."
+                          value={tempSearchOutras}
+                          onChange={(e) => {
+                            setTempSearchOutras(e.target.value);
+                            if (e.target.value === '') setSearchTermOutras('');
+                          }}
+                          onKeyDown={(e) => { if (e.key === 'Enter') handleSearchOutras(); }}
+                          style={{
+                            borderTopLeftRadius: '25px',
+                            borderBottomLeftRadius: '25px',
+                            paddingLeft: '1rem',
+                            height: '32px',
+                            fontSize: '0.8rem',
+                            lineHeight: '32px',
+                            display: 'flex',
+                            alignItems: 'center',
+                          }}
+                        />
+                        <Button
+                          icon="pi pi-search"
+                          onClick={handleSearchOutras}
+                          style={{
+                            backgroundColor: '#1565c0',
+                            borderColor: '#1565c0',
+                            borderTopRightRadius: '25px',
+                            borderBottomRightRadius: '25px',
+                            width: '36px',
+                            height: '32px',
+                            padding: 0,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        />
+                      </div>
+                    </div>
+                  )}
+                  {filteredOutrasInfos.length === 0 ? (
                     <div style={{ padding: '14px 18px', color: '#757575', fontSize: '0.82rem' }}>
-                      Nenhuma informação cadastrada.
+                      Nenhuma informação encontrada.
                     </div>
                   ) : (
-                    outrasInfos.map((info) => (
+                    filteredOutrasInfos.map((info) => (
                       <div key={info._id} className="outras-info-item">
                         <div style={{ flex: 1 }}>
                           <div><strong>Data:</strong> {info.data}</div>
                           <div><strong>Publicação:</strong> {info.publicacao}</div>
                         </div>
-                        {canEdit(user) && (
+                        {hasEditMode && (
                           <div className="outras-info-acoes">
                             <Button
                               icon="pi pi-pencil"
@@ -411,7 +513,7 @@ const FichaMilitar = () => {
                               onClick={() => handleEditOutras(info)}
                               tooltip="Editar"
                             />
-                            {canDelete(user) && (
+                            {hasDeleteMode && (
                               <Button
                                 icon="pi pi-trash"
                                 className="btn-action-delete"
@@ -479,8 +581,12 @@ const FichaMilitar = () => {
                 <InputText value={editData.posto || ''} onChange={(e) => setEditData(prev => ({ ...prev, posto: e.target.value }))} />
               </div>
               <div className="edit-field">
-                <label>RG</label>
+                <label>RG Civil</label>
                 <InputText value={editData.rg || ''} onChange={(e) => setEditData(prev => ({ ...prev, rg: e.target.value }))} />
+              </div>
+              <div className="edit-field">
+                <label>RG Militar</label>
+                <InputText value={editData.rgMilitar || ''} onChange={(e) => setEditData(prev => ({ ...prev, rgMilitar: e.target.value }))} />
               </div>
               <div className="edit-field">
                 <label>Data de Nascimento</label>
@@ -673,18 +779,52 @@ const FichaMilitar = () => {
             <div className="edit-section-grid">
               <div className="edit-field full-width">
                 <label>Data</label>
-                <InputText
-                  value={outrasModalData.data}
-                  onChange={(e) => setOutrasModalData(prev => ({ ...prev, data: e.target.value }))}
-                  placeholder="Ex: 25/10/2001"
+                <Calendar
+                  value={outrasModalData.data
+                    ? (() => {
+                        const [d, m, y] = outrasModalData.data.split('/');
+                        if (!d || !m || !y || y.length < 4) return null;
+                        return new Date(parseInt(y), parseInt(m) - 1, parseInt(d));
+                      })()
+                    : null
+                  }
+                  onChange={(e) => {
+                    if (e.value) {
+                      const d = e.value;
+                      const day = String(d.getDate()).padStart(2, '0');
+                      const mon = String(d.getMonth() + 1).padStart(2, '0');
+                      const yr = d.getFullYear();
+                      setOutrasModalData(prev => ({ ...prev, data: `${day}/${mon}/${yr}` }));
+                    } else {
+                      setOutrasModalData(prev => ({ ...prev, data: '' }));
+                    }
+                  }}
+                  dateFormat="dd/mm/yy"
+                  locale="pt"
+                  showIcon
+                  showButtonBar
+                  appendTo="self"
+                  placeholder="DD/MM/AAAA"
+                  panelClassName="calendar-compact"
+                  style={{ width: '100%' }}
+                  inputStyle={{ letterSpacing: '0.05em' }}
                 />
               </div>
               <div className="edit-field full-width">
-                <label>Publicação</label>
+                <label style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span>Publicação</span>
+                  <span style={{ fontWeight: 400, fontSize: '0.72rem', color: outrasModalData.publicacao.length >= 480 ? '#e53935' : '#999' }}>
+                    {outrasModalData.publicacao.length}/500
+                  </span>
+                </label>
                 <InputTextarea
                   value={outrasModalData.publicacao}
-                  onChange={(e) => setOutrasModalData(prev => ({ ...prev, publicacao: e.target.value }))}
-                  rows={10} /* Aumentado de 5 para 10 linhas para melhor visibilidade */
+                  onChange={(e) => {
+                    if (e.target.value.length <= 500) {
+                      setOutrasModalData(prev => ({ ...prev, publicacao: e.target.value }));
+                    }
+                  }}
+                  rows={10}
                   placeholder="Texto da publicação..."
                   style={{ width: '100%', resize: 'vertical', minHeight: '120px' }}
                 />

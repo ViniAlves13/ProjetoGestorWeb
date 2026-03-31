@@ -15,10 +15,34 @@ const getMilitares = async (req, res) => {
     }
 
     if (q) {
-      filter.$or = [
-        { nome: { $regex: q, $options: 'i' } },
-        { cpf: { $regex: q, $options: 'i' } }
-      ];
+      if (opcao === 'rg') {
+        filter.$or = [
+          { rgMilitar: { $regex: q, $options: 'i' } }
+        ];
+      } else if (opcao === 'cpf') {
+        filter.$or = [
+          { cpf: { $regex: q, $options: 'i' } }
+        ];
+      } else if (opcao === 'nome') {
+        filter.$or = [
+          { nome: { $regex: q, $options: 'i' } }
+        ];
+      } else if (opcao === 'nome_guerra') {
+        filter.$or = [
+          { nomeGuerra: { $regex: q, $options: 'i' } }
+        ];
+      } else if (opcao === 'matricula') {
+        filter.$or = [
+          { rgMilitar: { $regex: q, $options: 'i' } }
+        ];
+      } else {
+        // busca geral sem opcao
+        filter.$or = [
+          { nome: { $regex: q, $options: 'i' } },
+          { cpf: { $regex: q, $options: 'i' } },
+          { rgMilitar: { $regex: q, $options: 'i' } }
+        ];
+      }
     }
 
     const militares = await User.find(filter).select('-password');
@@ -47,7 +71,7 @@ const getMilitarById = async (req, res) => {
 const updateMilitar = async (req, res) => {
   try {
     const allowedFields = [
-      'nome', 'posto', 'rg', 'funcao', 'situacaoFuncional',
+      'nome', 'posto', 'rg', 'rgMilitar', 'funcao', 'situacaoFuncional',
       'comportamentoDisciplinar', 'unidadeLotacao', 'unidadeAtividade',
       'setorAtividade', 'funcaoUnidade', 'tempoServico', 'atividade', 'diariasInfo',
       'cnh', 'cnhCategoria', 'cnhValidade', 'cartaoSUS', 'tituloEleitor',

@@ -32,6 +32,7 @@ const ConsultarPessoas = () => {
       const query = new URLSearchParams();
       if (params.unidade) query.append('unidade', params.unidade);
       if (params.q) query.append('q', params.q);
+      if (params.opcao) query.append('opcao', params.opcao);
       const res = await api.get(`/militares?${query.toString()}`);
       setMilitares(res.data.militares || []);
     } catch (err) {
@@ -46,8 +47,8 @@ const ConsultarPessoas = () => {
   }, []);
 
   const handleBusca = () => {
-    if (busca) {
-      fetchMilitares({ q: busca, unidade: busca });
+    if (busca && opcao) {
+      fetchMilitares({ q: busca, opcao });
     } else {
       fetchMilitares();
     }
@@ -72,7 +73,7 @@ const ConsultarPessoas = () => {
       <h2 className="page-title">Consultar Pessoas</h2>
 
       <div className="search-bar">
-        <div className="search-col" style={{ flex: 1 }}>
+        <div className="search-col" style={{ flex: 2 }}>
           <label>Escolha a forma de consulta</label>
           <Dropdown
             value={opcao}
@@ -82,21 +83,46 @@ const ConsultarPessoas = () => {
             style={{ width: '100%' }}
           />
         </div>
-        <div className="search-col" style={{ flex: 1 }}>
+        <div className="search-col" style={{ flex: 3 }}>
           <label>Digite no campo abaixo</label>
           <div style={{ display: 'flex', gap: 0 }}>
             <InputText
               value={busca}
-              onChange={(e) => setBusca(e.target.value)}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                if (e.target.value === '') fetchMilitares();
+              }}
               onKeyDown={handleKeyDown}
-              placeholder="Consulte por unidade"
+              disabled={!opcao}
+              placeholder={opcao ? "Digite termo para buscar..." : "Selecione uma opção primeiro"}
               style={{ flex: 1, borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
             />
             <Button
               icon="pi pi-search"
               onClick={handleBusca}
-              className="btn-visualizar"
-              style={{ minWidth: 'auto', borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }}
+              disabled={!opcao}
+              style={{
+                background: '#ffc107',
+                color: '#333',
+                border: '1px solid #ffc107',
+                borderRadius: 0,
+                width: '45px',
+                padding: '0'
+              }}
+            />
+            <Button
+              icon="pi pi-refresh"
+              onClick={() => { setBusca(''); setOpcao(null); fetchMilitares(); }}
+              title="Recarregar lista completa"
+              style={{
+                background: '#1a237e',
+                color: 'white',
+                border: '1px solid #1a237e',
+                borderTopLeftRadius: 0,
+                borderBottomLeftRadius: 0,
+                width: '45px',
+                padding: '0'
+              }}
             />
           </div>
         </div>
@@ -118,6 +144,10 @@ const ConsultarPessoas = () => {
                 <p>
                   <span className="field-label">CPF: </span>
                   <span className="field-value">{m.cpf}</span>
+                </p>
+                <p>
+                  <span className="field-label">RG Militar: </span>
+                  <span className="field-value">{m.rgMilitar || '—'}</span>
                 </p>
                 <p>
                   <span className="field-label">Unidade Lotação: </span>
